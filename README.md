@@ -1,1 +1,3 @@
-# aleksandramanukian.github.io
+# Резюме Александры Манукян
+
+Персональная страница для GitHub Pages. Текст редактируется в `index.html`, стили — в `assets/styles.css`.
