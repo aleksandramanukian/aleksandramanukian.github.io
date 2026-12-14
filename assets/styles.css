@@ -49,166 +49,67 @@ a:focus-visible {
   margin-inline: auto;
 }
 
-.visually-hidden,
-.skip-link:not(:focus) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
-.skip-link:focus {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 0.75rem;
-  inset-inline-start: 0.75rem;
-  padding: 0.625rem 0.875rem;
-  background: var(--page);
-}
-
-.header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 5.25rem;
-  border-block-end: 1px solid var(--line);
-}
-
-.wordmark,
-.navigation a {
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-}
-
-.wordmark::before {
-  content: "";
-  inline-size: 0.55rem;
-  block-size: 0.55rem;
-  background: var(--green);
-  border-radius: 50%;
-}
-
-.navigation {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.875rem, 2.3vw, 2rem);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.055em;
-}
-
-.navigation a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-}
-
-.contact-button {
-  gap: 0.65rem;
-  padding-inline: 1.15rem;
-  border-radius: 2rem;
-  background: var(--ink);
-  color: white;
-}
-
-.contact-button:hover {
-  background: var(--green);
-  color: white;
-}
-
-.contact-button span,
-.site-footer span {
-  font-size: 1rem;
-  line-height: 1;
-}
-
 .profile {
-  --profile-padding: clamp(1.5rem, 4.25vw, 4rem);
-  position: relative;
+  --profile-inset: clamp(1.125rem, 2.7vw, 2.25rem);
   display: grid;
-  grid-template: "photo intro" 1fr "photo contacts" auto / minmax(0, 1fr) minmax(0, 1.95fr);
-  column-gap: clamp(1rem, 2.4vw, 2.125rem);
-  isolation: isolate;
-  margin-block: clamp(1.625rem, 4vw, 3.5rem) var(--section-gap);
+  grid-template: "photo heading" auto "photo text" auto / minmax(0, 1fr) minmax(0, 2.9fr);
+  column-gap: clamp(1rem, 3vw, 2.75rem);
+  margin-block: clamp(1.125rem, 3vw, 2.5rem) var(--section-gap);
 }
 
-.profile::before {
-  content: "";
-  grid-area: 1 / 2 / -1 / -1;
-  z-index: -1;
+.profile-heading,
+.profile-text {
+  padding-inline: var(--profile-inset);
   background: var(--panel);
 }
 
-.profile-intro {
-  grid-area: intro;
-  align-self: end;
-  padding: clamp(2rem, 4.5vw, 4.5rem) var(--profile-padding) clamp(1.5rem, 3vw, 2.75rem);
+.profile-heading {
+  grid-area: heading;
+  padding-block: var(--profile-inset) 1.125rem;
 }
 
 .profile-photo {
   grid-area: photo;
-  position: relative;
+  align-self: start;
+  position: sticky;
+  inset-block-start: 1rem;
   background: #deded8;
 }
 
-.profile-photo::before {
-  content: "";
-  display: block;
-  aspect-ratio: 4 / 5;
-}
-
 .profile-photo img {
-  position: absolute;
-  inset: 0;
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 28%;
+  height: auto;
 }
 
 h1 {
-  max-inline-size: 18ch;
-  margin-block-end: clamp(1rem, 2vw, 1.625rem);
-  font-size: clamp(2.2rem, 4.5vw, 4.25rem);
+  margin-block-end: 0.55rem;
+  font-size: clamp(2.125rem, 4.2vw, 3.5rem);
   font-weight: 400;
-  line-height: 1.01;
+  line-height: 1.05;
   letter-spacing: -0.055em;
 }
 
 .profile-role {
   color: var(--green);
-  font-size: clamp(0.82rem, 1.25vw, 1rem);
+  font-size: clamp(0.875rem, 1.3vw, 1.0625rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-wrap: balance;
 }
 
-.profile-location {
-  margin-block-start: 0.4rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
+.profile-text {
+  grid-area: text;
+  padding-block-end: var(--profile-inset);
+  line-height: 1.47;
 }
 
-.contacts {
-  grid-area: contacts;
-  position: relative;
-  margin-inline: var(--profile-padding);
-  padding-block: 0.65rem clamp(1.625rem, 3.5vw, 3.5rem);
-  border-block-start: 1px solid #9ca59b;
+.profile-text p + p {
+  margin-block-start: 0.65em;
+}
+
+.profile-emphasis {
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 0.75em;
 }
 
 .contact-list > div {
@@ -362,6 +263,11 @@ h2 {
   letter-spacing: 0.055em;
 }
 
+.site-footer span {
+  font-size: 1rem;
+  line-height: 1;
+}
+
 @media (max-width: 58rem) {
   .entries li {
     grid-template-columns: 1fr;
@@ -370,65 +276,30 @@ h2 {
 }
 
 @media (max-width: 42rem) {
-  .header-content {
-    position: relative;
-    display: grid;
-    gap: 0.4rem;
-    padding-block: 0.75rem;
-  }
-
-  .wordmark {
-    justify-self: start;
-    min-height: 2rem;
-  }
-
-  .navigation {
-    flex-wrap: wrap;
-    gap: 0.35rem 1rem;
-    font-size: 0.6875rem;
-  }
-
-  .navigation a {
-    min-height: 2rem;
-  }
-
-  .contact-button {
-    position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-end: 0;
-    gap: 0.4rem;
-    padding-inline: 0.75rem;
-  }
-
   .profile {
-    --profile-padding: 1.25rem;
-    grid-template: "intro" auto "photo" auto "contacts" auto / minmax(0, 1fr);
-    background: var(--panel);
+    grid-template: "heading" auto "photo" auto "text" auto / minmax(0, 1fr);
   }
 
-  .profile::before {
-    display: none;
+  .profile-heading {
+    padding-block: var(--profile-inset);
   }
 
-  .profile-intro {
-    padding-block: 1.5rem;
+  .profile-photo {
+    position: static;
   }
 
   h1 {
-    font-size: clamp(1.875rem, 7.5vw, 3.25rem);
-  }
-
-  .profile-photo::before {
-    aspect-ratio: 1 / 1;
+    font-size: clamp(1.875rem, 7vw, 3.25rem);
   }
 
   .profile-photo img {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
     object-position: 50% 14%;
   }
 
-  .contacts {
-    border-block-start: 0;
-    padding-block: 1rem;
+  .profile-text {
+    padding-block-start: var(--profile-inset);
   }
 
   .contact-list > div {
@@ -467,23 +338,30 @@ h2 {
     width: 100%;
   }
 
-  .site-header,
-  .site-footer,
-  .skip-link {
+  .site-footer {
     display: none;
   }
 
   .profile {
-    grid-template: "photo intro" 1fr "photo contacts" auto / 23% minmax(0, 1fr);
+    --profile-inset: 0rem;
+    grid-template: "photo heading" auto "photo text" auto / 20% minmax(0, 1fr);
     margin-block-start: 0;
   }
 
-  .profile-intro {
-    padding-block-start: 0;
+  .profile-heading {
+    padding-block-end: 1rem;
   }
 
-  .profile-photo::before {
-    aspect-ratio: 2 / 3;
+  .profile-photo {
+    position: static;
+  }
+
+  .profile-photo img {
+    aspect-ratio: auto;
+  }
+
+  .profile-text {
+    line-height: 1.4;
   }
 
   h1 {

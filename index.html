@@ -10,50 +10,43 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body id="top">
-  <a class="skip-link" href="#resume">Перейти к резюме</a>
-
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="wordmark" href="#top">Резюме</a>
-      <nav class="navigation" aria-label="Разделы резюме">
-        <a href="#experience">Опыт работы</a>
-        <a href="#education">Образование</a>
-        <a href="#skills">Навыки</a>
-        <a class="contact-button" href="#contacts">Контакты <span aria-hidden="true">↓</span></a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container" id="resume" tabindex="-1">
+  <main class="container" id="resume">
     <section class="profile" aria-labelledby="name">
-      <div class="profile-intro">
+      <header class="profile-heading">
         <h1 id="name">Манукян Александра</h1>
-        <p class="profile-role">Executive Leader · Educator · Systems Designer</p>
-        <p class="profile-location">Москва, Россия</p>
-      </div>
+        <p class="profile-role" lang="en">Executive Leader · Educator · Systems Designer</p>
+      </header>
 
       <div class="profile-photo">
         <img src="assets/alexandra-manukyan.webp" width="853" height="1280"
              alt="Портрет Александры Манукян" fetchpriority="high">
       </div>
 
-      <section class="contacts" id="contacts" aria-labelledby="contacts-title" tabindex="-1">
-        <h2 class="visually-hidden" id="contacts-title">Контакты</h2>
-        <dl class="contact-list">
-          <div>
-            <dt>Телефон</dt>
-            <dd><a href="tel:+79152842427">+7 915 284 2427</a></dd>
-          </div>
-          <div>
-            <dt>Telegram</dt>
-            <dd><a href="https://t.me/semperveris">@semperveris</a></dd>
-          </div>
-          <div>
-            <dt>LinkedIn</dt>
-            <dd><a href="https://www.linkedin.com/in/alexandra-manukyan-4230888a/">linkedin.com/in/<wbr>alexandra-manukyan-4230888a</a></dd>
-          </div>
-        </dl>
-      </section>
+      <div class="profile-text">
+        <p>Я физический антрополог, психолог, педагог, фасилитатор и управленец. С огромным драйвом проектирую системы, продукты, процессы и культуру и с замиранием сердца наблюдаю, когда удается претворить их в жизнь.</p>
+
+        <p>Мне хочется перестроить образование в мире – создать и сделать жизнеспособной новую образовательную систему в дополнение к предметно-урочной.</p>
+
+        <p>Я все еще верю в людей, в человеческий ум, в способность учиться, создавать, договариваться, справляться со сложным, хотя и грущу об агрессивности этой прямоходящей обезьяны.</p>
+
+        <p class="profile-emphasis"><strong>Мне ценны люди, которым не всё равно. Остальному во многом можно научиться.</strong></p>
+
+        <p>Я люблю честность. Особенно когда для неё требуется мужество признать собственную неправоту, некомпетентность, ограниченность своих ресурсов или несостоятельность идеи, в которую сам ещё вчера верил.</p>
+
+        <p class="profile-emphasis"><strong>Я готова помогать справляться с трудным. Я не готова участвовать в избегании трудного.</strong></p>
+
+        <p>Я готова иметь дело с человеческой уязвимостью, усталостью, страхом, ошибками и неудачами, но у меня высокие требования к тому, как люди распоряжаются ресурсом, который им предлагаю я, и как участвуют в решении своих проблем и своем развитии.</p>
+
+        <p class="profile-emphasis"><strong>Я управляю процессами, а не людьми: считаю унизительным требовать от взрослого человека послушания. И столь же унизительным — пытаться лишить его ответственности, даже если он к этому стремится.</strong></p>
+
+        <p>Мне близка горизонтальная культура управления. В моей профессиональной парадигме можно оспаривать решения директора, отстаивать свою точку зрения, предлагать совершенно иные пути. Но способность сотрудничать после того, как твоё решение не было принято, – один из критериев профессиональной зрелости.</p>
+
+        <p>Я тяжело переношу равнодушие, саботаж и инфантилизм.</p>
+
+        <p>Мне хочется создавать организации, в которых жизни, компетентности, смелости, человеческого тепла и хохота. В которых сотрудники способны придумывать безумные вещи, считать их экономику и в итоге воплощать их в жизнь.</p>
+
+        <p>Репутация – это то, что о тебе знают люди. Честь – то, что ты знаешь о себе сам. Хорошо бы, чтобы выбирать не приходилось, но если придется – пусть катится репутация.</p>
+      </div>
     </section>
 
     <section class="resume-section" aria-labelledby="experience">
@@ -127,6 +120,24 @@
         </dl>
       </section>
     </div>
+
+    <section class="resume-section" id="contacts" aria-labelledby="contacts-title">
+      <h2 id="contacts-title">Контакты</h2>
+      <dl class="contact-list">
+        <div>
+          <dt>Телефон</dt>
+          <dd><a href="tel:+79152842427">+7 915 284 2427</a></dd>
+        </div>
+        <div>
+          <dt>Telegram</dt>
+          <dd><a href="https://t.me/semperveris">@semperveris</a></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/alexandra-manukyan-4230888a/">linkedin.com/in/<wbr>alexandra-manukyan-4230888a</a></dd>
+        </div>
+      </dl>
+    </section>
   </main>
 
   <footer class="container site-footer">
